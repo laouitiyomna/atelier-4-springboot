@@ -1,32 +1,20 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 <head>
     <meta charset="utf-8">
-    <title>Liste des Événements</title>
-    <link rel="stylesheet" href="webjars/bootstrap/4.3.1/css/bootstrap.min.css"/>
+    <title>Liste des Evenements</title>
+    <link rel="stylesheet" type="text/css"
+          href="webjars/bootstrap/4.3.1/css/bootstrap.min.css"/>
 </head>
 <body>
 
-<div th:replace="~{template}"></div>
+<div th:replace="~{template :: navbar}"></div>
 
 <div class="container mt-4">
     <div class="card">
-        <div class="card-header">Liste des Événements</div>
+        <div class="card-header">Liste des Evenements</div>
         <div class="card-body">
-
-            <!-- Barre de recherche -->
-            <form method="get" th:action="@{ListeEvenements}" class="mb-3">
-                <div class="input-group w-50">
-                    <input type="text" class="form-control" name="kw"
-                           th:value="${kw}" placeholder="Rechercher par nom..."/>
-                    <input type="hidden" name="size" th:value="${size}"/>
-                    <div class="input-group-append">
-                        <button type="submit" class="btn btn-primary">Rechercher</button>
-                        <a th:href="@{ListeEvenements}" class="btn btn-secondary">Réinitialiser</a>
-                    </div>
-                </div>
-            </form>
-
             <table class="table table-striped table-bordered">
                 <thead class="thead-dark">
                 <tr>
@@ -36,47 +24,45 @@
                     <th>Date</th>
                     <th>Organisateur</th>
                     <th>Genre</th>
-                    <th>Actions</th>
+                    <th sec:authorize="hasAuthority('ADMIN')">Modifier</th>
+                    <th sec:authorize="hasAuthority('ADMIN')">Supprimer</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="e : ${evenements.content}">
+                <tr th:each="e : ${listeEvenements}">
                     <td th:text="${e.idEvenement}"></td>
                     <td th:text="${e.nomEvenement}"></td>
                     <td th:text="${e.lieu}"></td>
                     <td th:text="${#dates.format(e.dateEvenement, 'dd/MM/yyyy')}"></td>
                     <td th:text="${e.organisateur}"></td>
                     <td th:text="${e.genre != null ? e.genre.nomGenre : '-'}"></td>
-                    <td>
-                        <a class="btn btn-warning btn-sm"
-                           th:href="@{modifierEvenement(id=${e.idEvenement})}">
-                            Modifier
-                        </a>
-                        <a class="btn btn-danger btn-sm"
-                           onclick="return confirm('Êtes-vous sûr ?')"
+                    <td sec:authorize="hasAuthority('ADMIN')">
+                        <a class="btn btn-success"
+                           th:href="@{modifierEvenement(id=${e.idEvenement},
+                           page=${currentPage}, size=${size})}">Editer</a>
+                    </td>
+                    <td sec:authorize="hasAuthority('ADMIN')">
+                        <a class="btn btn-danger"
+                           onclick="return confirm('Etes-vous sûr ?')"
                            th:href="@{supprimerEvenement(id=${e.idEvenement},
-                           page=${currentPage}, size=${size})}">
-                            Supprimer
-                        </a>
+                           page=${currentPage}, size=${size})}">Supprimer</a>
                     </td>
                 </tr>
                 </tbody>
             </table>
 
-            <!-- Pagination -->
             <ul class="nav nav-pills mt-2">
                 <li class="nav-item" th:each="page, status : ${pages}">
                     <a th:class="${status.index == currentPage ? 'btn btn-primary mr-1' : 'btn btn-default mr-1'}"
-                       th:href="@{ListeEvenements(page=${status.index}, size=${size}, kw=${kw})}"
+                       th:href="@{ListeEvenements(page=${status.index}, size=${size})}"
                        th:text="${status.index + 1}"></a>
                 </li>
             </ul>
-
         </div>
     </div>
 </div>
 
-<script src="webjars/jquery/3.5.1/jquery.min.js"></script>
-<script src="webjars/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<script src="/webjars/jquery/3.5.1/jquery.min.js"></script>
+<script src="/webjars/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 </body>
 </html>

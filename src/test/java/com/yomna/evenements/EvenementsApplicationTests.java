@@ -55,7 +55,7 @@ class EvenementApplicationTests {
     // Objectif 6
     @Test
     public void testFindByGenreIdGenre() {
-        List<Evenement> evs = evenementRepository.findByGenreIdGenre(1L);
+        List<Evenement> evs = evenementRepository.findByGenreIdGenre(2L);
         for (Evenement e : evs) {
             System.out.println(e);
         }

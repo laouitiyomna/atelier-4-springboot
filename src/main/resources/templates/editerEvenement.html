@@ -1,68 +1,72 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" type="text/css"
+      href="webjars/bootstrap/4.3.1/css/bootstrap.min.css"/>
 <head>
     <meta charset="utf-8">
-    <title>Modifier un Événement</title>
-    <link rel="stylesheet" href="webjars/bootstrap/4.3.1/css/bootstrap.min.css"/>
+    <title>Modifier Événement</title>
 </head>
 <body>
-
-<div th:replace="~{template}"></div>
-
-<div class="container mt-4">
+<div th:replace="~{template :: navbar}"></div>
+<div class="container mt-5">
     <div class="card">
         <div class="card-header">Modifier un Événement</div>
         <div class="card-body">
-
-            <form method="post" th:action="@{updateEvenement}">
+            <form th:action="@{saveEvenement}" method="post">
                 <input type="hidden" name="idEvenement" th:value="${evenement.idEvenement}"/>
-
+                <input type="hidden" name="page" th:value="${page}"/>
+                <input type="hidden" name="size" th:value="${size}"/>
                 <div class="form-group">
-                    <label>Nom Événement</label>
-                    <input type="text" class="form-control"
-                           name="nomEvenement" th:value="${evenement.nomEvenement}" required/>
+                    <label class="control-label">Nom Événement :</label>
+                    <input type="text" name="nomEvenement" class="form-control"
+                           th:value="${evenement.nomEvenement}"/>
+                    <span th:errors="${evenement.nomEvenement}" class="text-danger"></span>
                 </div>
-
                 <div class="form-group">
-                    <label>Lieu</label>
-                    <input type="text" class="form-control"
-                           name="lieu" th:value="${evenement.lieu}" required/>
+                    <label class="control-label">Lieu :</label>
+                    <input type="text" name="lieu" class="form-control"
+                           th:value="${evenement.lieu}"/>
+                    <span th:errors="${evenement.lieu}" class="text-danger"></span>
                 </div>
-
                 <div class="form-group">
-                    <label>Date</label>
-                    <input type="date" class="form-control"
-                           name="date"
-                           th:value="${#dates.format(evenement.dateEvenement, 'yyyy-MM-dd')}" required/>
+                    <label class="control-label">Organisateur :</label>
+                    <input type="text" name="organisateur" class="form-control"
+                           th:value="${evenement.organisateur}"/>
+                    <span th:errors="${evenement.organisateur}" class="text-danger"></span>
                 </div>
-
                 <div class="form-group">
-                    <label>Organisateur</label>
-                    <input type="text" class="form-control"
-                           name="organisateur" th:value="${evenement.organisateur}" required/>
+                    <label class="control-label">Date Événement :</label>
+                    <input type="date" name="date" class="form-control"
+                           th:value="${evenement.dateEvenement}"/>
+                    <span th:errors="${evenement.dateEvenement}" class="text-danger"></span>
                 </div>
-
                 <div class="form-group">
-                    <label>Genre</label>
-                    <select class="form-control" name="idGenre">
-                        <option value="">-- Sélectionner un genre --</option>
+                    <label class="control-label">Genre :</label>
+                    <select name="idGenre" class="form-control"
+                            th:if="${evenement.genre != null}">
                         <option th:each="g : ${genres}"
                                 th:value="${g.idGenre}"
                                 th:text="${g.nomGenre}"
-                                th:selected="${evenement.genre != null and evenement.genre.idGenre == g.idGenre}">
+                                th:selected="${g.idGenre == evenement.genre.idGenre}">
+                        </option>
+                    </select>
+                    <select name="idGenre" class="form-control"
+                            th:if="${evenement.genre == null}">
+                        <option value="">-- Aucun --</option>
+                        <option th:each="g : ${genres}"
+                                th:value="${g.idGenre}"
+                                th:text="${g.nomGenre}">
                         </option>
                     </select>
                 </div>
-
-                <button type="submit" class="btn btn-warning">Modifier</button>
-                <a th:href="@{ListeEvenements}" class="btn btn-secondary ml-2">Annuler</a>
+                <div>
+                    <button type="submit" class="btn btn-primary">Valider</button>
+                </div>
             </form>
-
         </div>
     </div>
 </div>
-
-<script src="webjars/jquery/3.5.1/jquery.min.js"></script>
-<script src="webjars/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<script src="/webjars/jquery/3.5.1/jquery.min.js"></script>
+<script src="/webjars/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 </body>
 </html>

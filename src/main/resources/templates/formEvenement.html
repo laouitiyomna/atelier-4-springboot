@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" type="text/css"
+      href="webjars/bootstrap/4.3.1/css/bootstrap.min.css"/><head>
+    <meta charset="utf-8">
+    <title>Formulaire Événement</title>
+</head>
+<body>
+<div th:replace="~{template :: navbar}"></div>
+<div class="container mt-5">
+    <div class="card">
+        <!-- Header différent selon mode -->
+        <div class="card-header" th:if="${mode == 'new'}">Ajout des Événements</div>
+        <div class="card-header" th:if="${mode == 'edit'}">Modification des Événements</div>
+        <div class="card-body">
+            <form th:action="@{saveEvenement}" method="post">
+
+                <!-- Champs cachés OBLIGATOIRES -->
+                <input type="hidden" name="idEvenement"
+                       th:value="${evenement.idEvenement}"/>
+                <input type="hidden" name="page" th:value="${page}"/>
+                <input type="hidden" name="size" th:value="${size}"/>
+
+                <!-- Nom -->
+                <div class="form-group">
+                    <label class="control-label">Nom Événement :</label>
+                    <input type="text" name="nomEvenement" class="form-control"
+                           th:value="${evenement.nomEvenement}"/>
+                    <span th:errors="${evenement.nomEvenement}" class="text-danger"></span>
+                </div>
+
+                <!-- Lieu -->
+                <div class="form-group">
+                    <label class="control-label">Lieu :</label>
+                    <input type="text" name="lieu" class="form-control"
+                           th:value="${evenement.lieu}"/>
+                    <span th:errors="${evenement.lieu}" class="text-danger"></span>
+                </div>
+
+                <!-- Organisateur -->
+                <div class="form-group">
+                    <label class="control-label">Organisateur :</label>
+                    <input type="text" name="organisateur" class="form-control"
+                           th:value="${evenement.organisateur}"/>
+                    <span th:errors="${evenement.organisateur}" class="text-danger"></span>
+                </div>
+
+                <!-- Date -->
+                <div class="form-group">
+                    <label class="control-label">Date Événement :</label>
+                    <input type="date" name="date" class="form-control"
+                           th:value="${evenement.dateEvenement != null ?
+                           #dates.format(evenement.dateEvenement, 'yyyy-MM-dd') : ''}"/>
+                </div>
+
+                <!-- Genre -->
+                <div class="form-group">
+                    <label class="control-label">Genre :</label>
+                    <select name="idGenre" class="form-control"
+                            th:if="${evenement.genre != null}">
+                        <option th:each="g : ${genres}"
+                                th:value="${g.idGenre}"
+                                th:text="${g.nomGenre}"
+                                th:selected="${g.idGenre == evenement.genre.idGenre}">
+                        </option>
+                    </select>
+                    <select name="idGenre" class="form-control"
+                            th:if="${evenement.genre == null}">
+                        <option value="">-- Aucun --</option>
+                        <option th:each="g : ${genres}"
+                                th:value="${g.idGenre}"
+                                th:text="${g.nomGenre}">
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Bouton -->
+                <div>
+                    <button type="submit" class="btn btn-primary"
+                            th:text="${mode == 'new'} ? 'Ajouter' : 'Modifier'">
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<script src="webjars/jquery/3.5.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>

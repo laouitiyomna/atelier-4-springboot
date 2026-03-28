@@ -1,22 +1,28 @@
 package com.yomna.evenements.service;
 
+import com.yomna.evenements.dto.EvenementDTO;
 import com.yomna.evenements.entities.Evenement;
 import com.yomna.evenements.entities.Genre;
 import org.springframework.data.domain.Page;
-
 import java.util.List;
 
 public interface EvenementService {
 
-    Evenement saveEvenement(Evenement ev);
+    // ─── DTO ───
+    EvenementDTO saveEvenement(Evenement ev);
+    EvenementDTO getEvenement(Long id);
+    List<EvenementDTO> getAllEvenements();
+    EvenementDTO convertEntityToDto(Evenement evenement);
+    Evenement convertDtoToEntity(EvenementDTO evenementDto);
+
+    // ─── existants ───
+    Evenement getEvenementEntity(Long id); // ← pour le controller HTML
     Evenement updateEvenement(Evenement ev);
     void deleteEvenement(Evenement ev);
     void deleteEvenementById(Long id);
-    Evenement getEvenement(Long id);
-    List<Evenement> getAllEvenements();
     Page<Evenement> getAllEvenementsParPage(int page, int size);
 
-    // Objectif 8 — méthodes du repository ajoutées au service
+    // ─── Objectif 8 ───
     List<Evenement> findByNomEvenement(String nom);
     List<Evenement> findByNomEvenementContains(String nom);
     List<Evenement> findByNomLieu(String nom, String lieu);
@@ -24,5 +30,4 @@ public interface EvenementService {
     List<Evenement> findByGenreIdGenre(Long id);
     List<Evenement> findByOrderByNomEvenementAsc();
     List<Evenement> trierEvenementsNomLieu();
-    Page<Evenement> chercherParNomPage(String kw, int page, int size);
 }
